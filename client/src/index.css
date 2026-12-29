@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Montserrat", "Plus Jakarta Sans", sans-serif;
+  --color-navy: #04245c;
+  --color-navy-dark: #031943;
+  --color-skybrand: #0284c7;
+  --color-adventurered: #d61f26;
+  --color-brandgold: #d61f26;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f4f8fd;
+    color: #04245c;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.card-hover {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -14px rgba(4, 36, 92, 0.18);
+  border-color: #93c5fd;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #e11d2e 0%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -4px rgba(214, 31, 38, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 22px -6px rgba(214, 31, 38, 0.6);
+}
